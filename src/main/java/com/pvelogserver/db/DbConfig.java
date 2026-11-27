@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 /**
@@ -82,5 +84,47 @@ public class DbConfig {
     /** Bo qua file moi hon so giay nay (tranh dung do voi ClientHandler dang import file do). */
     public static int getRetryMinAgeSeconds() {
         return Integer.parseInt(props.getProperty("import.retry.minAgeSeconds", "60"));
+    }
+
+    // ---- API lay du lieu cho nguoi train AI (TUY CHON; khong co api.keys thi API TAT) ----
+
+    /** Danh sach API key, ngan cach bang dau phay (moi nguoi dung 1 key de co the thu hoi rieng). */
+    public static List<String> getApiKeys() {
+        List<String> keys = new ArrayList<>();
+        String raw = props.getProperty("api.keys", "");
+        for (String k : raw.split(",")) {
+            String t = k.trim();
+            if (!t.isEmpty()) {
+                keys.add(t);
+            }
+        }
+        return keys;
+    }
+
+    public static int getApiPort() {
+        return Integer.parseInt(props.getProperty("api.port", "8080"));
+    }
+
+    public static String getApiBindAddress() {
+        return props.getProperty("api.bindAddress", "0.0.0.0");
+    }
+
+    /** So tran toi da tra ve moi lan goi danh sach. */
+    public static int getApiMaxPageSize() {
+        return Integer.parseInt(props.getProperty("api.maxPageSize", "1000"));
+    }
+
+    public static int getApiThreads() {
+        return Integer.parseInt(props.getProperty("api.threads", "8"));
+    }
+
+    /** Duong dan file keystore PKCS12 de bat HTTPS; de trong = chay HTTP. */
+    public static String getApiTlsKeystore() {
+        String v = props.getProperty("api.tls.keystore", "").trim();
+        return v.isEmpty() ? null : v;
+    }
+
+    public static String getApiTlsKeystorePassword() {
+        return props.getProperty("api.tls.keystorePassword", "");
     }
 }

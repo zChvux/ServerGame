@@ -22,13 +22,6 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>8.3.0</version>
         </dependency>
-        <!-- Parse CSV an toan hon tu split(",") thuong,
-             tranh loi khi state_json chua dau phay ben trong -->
-        <dependency>
-            <groupId>com.opencsv</groupId>
-            <artifactId>opencsv</artifactId>
-            <version>5.9</version>
-        </dependency>
     </dependencies>
 
     <build>
