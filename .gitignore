@@ -15,3 +15,9 @@ src/main/resources/application.properties
 *.iml
 .vscode/
 .DS_Store
+# Cau hinh that va chung chi
+application.properties
+*.p12
+server.crt
+test-trust.p12
+    
